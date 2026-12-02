@@ -136,6 +136,38 @@
       color: #ffffff;
       border-color: rgb(3, 64, 171);
     }
+    .search-box-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+    }
+    .search-box-wrap input {
+      padding-right: 36px;
+    }
+    .btn-clear-search {
+      display: none;
+      position: absolute;
+      right: 9px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .btn-clear-search:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
     .btn-refresh {
       padding: 10px 18px;
       background: #eef4ff;
@@ -813,8 +845,13 @@
           <button type="button" class="filter-pill" id="filterPrinter" onclick="setTypeFilter('printer')">Printer</button>
           <button type="button" class="filter-pill" id="filterComm" onclick="setTypeFilter('commercial')">Commercial</button>
         </div>
-        <input type="text" id="searchInput" style="flex:1; min-width:220px;" placeholder="Search by Invoice No (e.g. 203) or Customer Name..." oninput="renderTable()" />
-        <button type="button" class="btn-refresh" onclick="loadAllInvoices()">↻ Refresh</button>
+
+        <div class="search-box-wrap">
+          <input type="text" id="searchInput" placeholder="Search by Invoice No (e.g. 203) or Customer Name..." oninput="handleSearchInput()" />
+          <button type="button" class="btn-clear-search" id="clearSearchBtn" title="Clear search" onclick="clearSearch()">×</button>
+        </div>
+
+        <button type="button" class="btn-refresh" id="refreshBtn" onclick="loadAllInvoices(true)">↻ Refresh</button>
       </div>
 
       <div class="table-wrap">
@@ -1179,6 +1216,7 @@
 
 <script>
   const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz4j7HZ71_STCQsKmZZWhnrVFhkENWNeHzfmM7Q4DbPAyPKYCogeENa7wvl6H8z8BNu/exec";
+  const CACHE_KEY = "rrs_all_invoices_cache_v1";
 
   let allInvoices = [];
   let currentTypeFilter = "all";
@@ -1205,6 +1243,20 @@
   function extractSeriesNum(invNo) {
     const m = String(invNo).match(/RRS-(\d+)/i);
     return m ? parseInt(m[1], 10) : 0;
+  }
+
+  function handleSearchInput() {
+    const inputEl = document.getElementById("searchInput");
+    document.getElementById("clearSearchBtn").style.display = inputEl.value.length > 0 ? "flex" : "none";
+    renderTable();
+  }
+
+  function clearSearch() {
+    const inputEl = document.getElementById("searchInput");
+    inputEl.value = "";
+    document.getElementById("clearSearchBtn").style.display = "none";
+    inputEl.focus();
+    renderTable();
   }
 
   function setTypeFilter(type) {
@@ -1234,10 +1286,27 @@
     }
   }
 
-  async function loadAllInvoices() {
+  async function loadAllInvoices(forceShowSpinner = false) {
     const tbody = document.getElementById("invoicesTableBody");
-    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#64748b; padding:24px;">Loading all invoices...</td></tr>`;
+    const refreshBtn = document.getElementById("refreshBtn");
 
+    // 1. Instant load from cache (0ms wait)
+    const cachedRaw = localStorage.getItem(CACHE_KEY);
+    if (cachedRaw && !forceShowSpinner) {
+      try {
+        const cachedList = JSON.parse(cachedRaw);
+        if (Array.isArray(cachedList) && cachedList.length > 0) {
+          allInvoices = cachedList;
+          renderTable();
+        }
+      } catch (e) {}
+    } else if (allInvoices.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#64748b; padding:24px;">Loading all invoices...</td></tr>`;
+    }
+
+    if (refreshBtn) refreshBtn.innerText = "↻ Syncing...";
+
+    // 2. Fetch fresh data in background
     try {
       const res = await fetch(WEBAPP_URL);
       const data = await res.json();
@@ -1245,10 +1314,15 @@
         const prt = data.printerInvoices || [];
         const comm = data.commercialInvoices || [];
         allInvoices = [...prt, ...comm].sort((a, b) => extractSeriesNum(b.invoiceNo) - extractSeriesNum(a.invoiceNo));
+        localStorage.setItem(CACHE_KEY, JSON.stringify(allInvoices));
         renderTable();
       }
     } catch (err) {
-      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:red; padding:24px;">Error: ${err.message}</td></tr>`;
+      if (allInvoices.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:red; padding:24px;">Error: ${err.message}</td></tr>`;
+      }
+    } finally {
+      if (refreshBtn) refreshBtn.innerText = "↻ Refresh";
     }
   }
 
@@ -1447,7 +1521,7 @@
   function backToList() {
     hideAllViews();
     document.getElementById("listSection").style.display = "flex";
-    loadAllInvoices();
+    loadAllInvoices(false);
   }
 
   function parseHistoryEntries(rawHistory) {
@@ -1533,6 +1607,7 @@
       selectedInv.balanceAmount = Math.max(0, +(updatedTotal - selectedInv.receivedAmount).toFixed(2));
       document.getElementById("newPrtPaymentInput").value = "";
       recalcPrinterPayment();
+      localStorage.setItem(CACHE_KEY, JSON.stringify(allInvoices));
 
       statusEl.style.color = "#059669";
       statusEl.innerText = "✓ Invoice Saved & Updated in Both Sheets!";
@@ -1608,6 +1683,7 @@
       selectedInv.balanceAmount = Math.max(0, +(updatedTotal - selectedInv.receivedAmount).toFixed(2));
       document.getElementById("newPaymentInput").value = "";
       recalcCommercialEdit();
+      localStorage.setItem(CACHE_KEY, JSON.stringify(allInvoices));
 
       statusEl.style.color = "#059669";
       statusEl.innerText = "✓ Commercial Invoice Saved & Updated in Sheet!";
@@ -1863,10 +1939,11 @@
         })
       });
 
+      allInvoices = allInvoices.filter(inv => inv.invoiceNo !== selectedInv.invoiceNo);
+      localStorage.setItem(CACHE_KEY, JSON.stringify(allInvoices));
+
       selectedInv = null;
-      setTimeout(() => {
-        backToList();
-      }, 600);
+      backToList();
     } catch (err) {
       alert("Delete error: " + err.message);
     } finally {
@@ -1897,7 +1974,7 @@
     });
   }
 
-  loadAllInvoices();
+  loadAllInvoices(false);
 </script>
 
 </body>
