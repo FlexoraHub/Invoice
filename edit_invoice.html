@@ -703,7 +703,7 @@
     }
 
     /* ==========================================================
-       3. A4 MULTI-PAGE BILL BOOK COMMERCIAL INVOICE (15 ITEMS / PAGE)
+       3. FULL-PAGE A4 BILL BOOK COMMERCIAL INVOICE (20 ITEMS / STRETCHED TABLE / BOTTOM SIGN)
        ========================================================== */
     #commercialInvoiceSection {
       display: none;
@@ -716,10 +716,13 @@
     .billbook-page {
       width: 672px;
       max-width: 100%;
+      height: 925px; /* Full A4 Printable Height */
       margin: 0 auto 22px;
       border: 2px solid #1e293b;
       padding: 7px;
       background: #ffffff;
+      display: flex;
+      flex-direction: column;
     }
     .billbook-page:last-child {
       margin-bottom: 0;
@@ -730,6 +733,7 @@
       padding: 5px 10px;
       margin-bottom: 5px;
       background: #ffffff;
+      flex-shrink: 0;
     }
     .billbook-header-box img {
       width: 100%;
@@ -743,9 +747,10 @@
       grid-template-columns: 1.45fr 1fr;
       margin-bottom: 5px;
       overflow: hidden;
+      flex-shrink: 0;
     }
     .bb-to-cell {
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-right: 1.5px solid #1e293b;
       display: flex;
       flex-direction: column;
@@ -763,7 +768,7 @@
       font-size: 11px;
       color: #475569;
       border-bottom: 1px solid #cbd5e1;
-      height: 14px;
+      height: 13px;
     }
     .bb-right-meta {
       display: flex;
@@ -780,14 +785,20 @@
     .bb-meta-row:first-child {
       border-bottom: 1.5px solid #1e293b;
     }
+
+    /* Stretched Description Table Box — Fills all space down to Bottom Sign Box */
     .bb-table-box {
       border: 1.5px solid #1e293b;
       border-radius: 8px;
       overflow: hidden;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
     .bb-table {
       width: 100%;
+      height: 100%;
       table-layout: fixed;
       border-collapse: collapse;
     }
@@ -800,17 +811,18 @@
       border-bottom: 1.5px solid #1e293b;
       border-right: 1.5px solid #1e293b;
       text-align: center;
+      height: 30px;
     }
     .bb-table th:last-child { border-right: none; }
     .bb-table td {
       font-size: 12px;
       color: #0f172a;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-right: 1.5px solid #1e293b;
       border-bottom: 1px solid #cbd5e1;
       vertical-align: middle;
-      line-height: 1.3;
-      height: 25px;
+      line-height: 1.25;
+      height: 22px;
     }
     .bb-table td:last-child { border-right: none; }
     .bb-col-sno  { width: 48px; text-align: center; font-weight: 700; }
@@ -818,7 +830,12 @@
     .bb-col-qty  { width: 58px; text-align: center; font-weight: 600; }
     .bb-col-rate { width: 82px; text-align: right; font-weight: 600; }
     .bb-col-amt  { width: 96px; text-align: right; font-weight: 700; }
-    .bb-filler-row td { height: 25px; border-bottom: 1px solid #f1f5f9; }
+
+    .bb-stretch-row td {
+      height: 100%;
+      border-bottom: none;
+    }
+
     .bb-summary-row td {
       border-top: 1.5px solid #1e293b;
       border-bottom: 1px solid #1e293b;
@@ -826,7 +843,7 @@
       font-weight: 800;
       padding: 5px 8px;
       background: #f8fafc;
-      height: auto;
+      height: 26px;
     }
     .bb-total-final td {
       border-top: 1.5px solid #1e293b;
@@ -836,10 +853,10 @@
       padding: 6px 8px;
       background: #eef4ff;
       color: rgb(3, 64, 171);
-      height: auto;
+      height: 30px;
     }
 
-    /* Bottom Footer Box — Extra Signing Space & Multi-Page Indicator */
+    /* Bottom Footer Box — Pinned to Bottom of A4 Page */
     .bb-footer-box {
       border: 1.5px solid #1e293b;
       border-radius: 8px;
@@ -847,6 +864,8 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
+      flex-shrink: 0;
+      margin-top: auto;
     }
     .bb-page-indicator {
       font-size: 11.5px;
@@ -955,6 +974,7 @@
     body.is-generating-a4 .billbook-page {
       margin: 0 !important;
       width: 672px !important;
+      height: 925px !important;
     }
     body.is-generating-a4 .billbook-page.page-break-after {
       page-break-after: always;
@@ -1637,9 +1657,9 @@
     return entries;
   }
 
-  // Builds paginated A4 Bill Book HTML (15 items per page; page indicator only when > 1 page)
+  // Builds Full-Page A4 Bill Book HTML (20 items/page, stretched table, signature pinned at bottom)
   function buildBillBookPages(containerEl, { customerName, dateStr, invoiceNo, items, grandTotal, paidAmount }) {
-    const ITEMS_PER_PAGE = 15;
+    const ITEMS_PER_PAGE = 20;
     const totalPages = Math.max(1, Math.ceil(items.length / ITEMS_PER_PAGE));
     const balanceToPay = Math.max(0, +(grandTotal - paidAmount).toFixed(2));
     let html = "";
@@ -1665,18 +1685,16 @@
         `;
       });
 
-      const fillerCount = ITEMS_PER_PAGE - pageItems.length;
-      for (let f = 0; f < fillerCount; f++) {
-        rowsHtml += `
-          <tr class="bb-filler-row">
-            <td class="bb-col-sno">&nbsp;</td>
-            <td class="bb-col-desc">&nbsp;</td>
-            <td class="bb-col-qty">&nbsp;</td>
-            <td class="bb-col-rate">&nbsp;</td>
-            <td class="bb-col-amt">&nbsp;</td>
-          </tr>
-        `;
-      }
+      // Stretched blank column row fills remaining table height down to the bottom signature box
+      rowsHtml += `
+        <tr class="bb-stretch-row">
+          <td class="bb-col-sno">&nbsp;</td>
+          <td class="bb-col-desc">&nbsp;</td>
+          <td class="bb-col-qty">&nbsp;</td>
+          <td class="bb-col-rate">&nbsp;</td>
+          <td class="bb-col-amt">&nbsp;</td>
+        </tr>
+      `;
 
       let footerRowsHtml = "";
       if (isLastPage) {
@@ -1722,7 +1740,7 @@
           </div>
         `
         : `
-          <div class="bb-footer-box" style="padding: 8px 14px;">
+          <div class="bb-footer-box" style="padding: 10px 14px;">
             <div class="bb-page-indicator">${pageLabel} — Continued Next Page</div>
             <div style="font-size:12px; font-weight:700; color:#475569;">RRS FlexoraHub</div>
           </div>
@@ -2163,7 +2181,7 @@
       document.body.classList.add("is-generating-a4");
 
       const opt = {
-        margin:       [8, 14, 8, 14],
+        margin:       [6, 14, 6, 14],
         filename:     currentPdfFilename,
         image:        { type: 'jpeg', quality: 0.98 },
         html2canvas:  { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
