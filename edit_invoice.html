@@ -512,7 +512,7 @@
       background: #dbeafe;
     }
 
-    /* 1. PAYMENT STATEMENT PDF TEMPLATE */
+    /* 1. PAYMENT STATEMENT PDF TEMPLATE (Unchanged) */
     #statementSection {
       display: none;
       width: 100%;
@@ -628,7 +628,7 @@
       font-style: italic;
     }
 
-    /* 2. ORIGINAL PRINTER INVOICE PDF TEMPLATE */
+    /* 2. ORIGINAL PRINTER INVOICE PDF TEMPLATE (Unchanged) */
     #printerInvoiceSection {
       display: none;
       width: 100%;
@@ -703,62 +703,68 @@
     }
 
     /* ==========================================================
-       3. A4 BILL BOOK COMMERCIAL INVOICE PDF TEMPLATE
+       3. A4 MULTI-PAGE BILL BOOK COMMERCIAL INVOICE (12 ITEMS / PAGE)
        ========================================================== */
     #commercialInvoiceSection {
       display: none;
       width: 100%;
-      max-width: 760px;
+      max-width: 750px;
       margin: 18px auto;
-      padding: 10px;
+      padding: 0;
     }
-    .billbook-outer {
+    .billbook-page {
+      width: 100%;
+      max-width: 750px;
+      margin: 0 auto 22px;
       border: 2px solid #1e293b;
       padding: 6px;
       background: #ffffff;
     }
+    .billbook-page:last-child {
+      margin-bottom: 0;
+    }
     .billbook-header-box {
       border: 1.5px solid #1e293b;
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 9px;
+      padding: 6px 10px;
       margin-bottom: 6px;
       text-align: center;
     }
     .billbook-header-box img {
       width: 100%;
-      max-height: 130px;
+      max-height: 112px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
     }
     .billbook-meta-box {
       border: 1.5px solid #1e293b;
-      border-radius: 10px;
+      border-radius: 9px;
       display: grid;
       grid-template-columns: 1.65fr 1fr;
       margin-bottom: 6px;
       overflow: hidden;
     }
     .bb-to-cell {
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-right: 1.5px solid #1e293b;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .bb-to-line {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #0f172a;
       border-bottom: 1px solid #64748b;
-      padding-bottom: 5px;
-      margin-bottom: 6px;
+      padding-bottom: 4px;
+      margin-bottom: 5px;
     }
     .bb-to-subline {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: #475569;
       border-bottom: 1px solid #cbd5e1;
-      height: 18px;
+      height: 16px;
     }
     .bb-right-meta {
       display: flex;
@@ -766,8 +772,8 @@
       justify-content: center;
     }
     .bb-meta-row {
-      padding: 8px 12px;
-      font-size: 13.5px;
+      padding: 6px 12px;
+      font-size: 13px;
       font-weight: 700;
       color: #0f172a;
     }
@@ -776,7 +782,7 @@
     }
     .bb-table-box {
       border: 1.5px solid #1e293b;
-      border-radius: 10px;
+      border-radius: 9px;
       overflow: hidden;
       margin-bottom: 6px;
     }
@@ -787,9 +793,9 @@
     .bb-table th {
       background: #e2e8f0;
       color: #0f172a;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
-      padding: 8px 8px;
+      padding: 7px 8px;
       border-bottom: 1.5px solid #1e293b;
       border-right: 1.5px solid #1e293b;
       text-align: center;
@@ -798,65 +804,75 @@
     .bb-table td {
       font-size: 12px; /* Requested Font Size 12 */
       color: #0f172a;
-      padding: 7px 9px;
+      padding: 6px 8px;
       border-right: 1.5px solid #1e293b;
       border-bottom: 1px solid #cbd5e1;
-      vertical-align: top;
-      line-height: 1.4;
+      vertical-align: middle;
+      line-height: 1.35;
+      height: 29px;
     }
     .bb-table td:last-child { border-right: none; }
-    .bb-col-sno  { width: 54px; text-align: center; font-weight: 700; }
+    .bb-col-sno  { width: 52px; text-align: center; font-weight: 700; }
     .bb-col-desc { text-align: left; font-weight: 600; word-break: break-word; }
-    .bb-col-qty  { width: 68px; text-align: center; font-weight: 600; }
-    .bb-col-rate { width: 88px; text-align: right; font-weight: 600; }
-    .bb-col-amt  { width: 105px; text-align: right; font-weight: 700; }
-    .bb-filler-row td { height: 26px; border-bottom: none; }
+    .bb-col-qty  { width: 65px; text-align: center; font-weight: 600; }
+    .bb-col-rate { width: 85px; text-align: right; font-weight: 600; }
+    .bb-col-amt  { width: 102px; text-align: right; font-weight: 700; }
+    .bb-filler-row td { height: 29px; border-bottom: 1px solid #f1f5f9; }
     .bb-summary-row td {
       border-top: 1.5px solid #1e293b;
       border-bottom: 1px solid #1e293b;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 7px 9px;
+      padding: 6px 9px;
       background: #f8fafc;
+      height: auto;
     }
     .bb-total-final td {
       border-top: 1.5px solid #1e293b;
       border-bottom: none;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 900;
-      padding: 8px 9px;
+      padding: 7px 9px;
       background: #eef4ff;
       color: rgb(3, 64, 171);
+      height: auto;
     }
     .bb-footer-box {
       border: 1.5px solid #1e293b;
-      border-radius: 10px;
-      padding: 10px 16px;
+      border-radius: 9px;
+      padding: 8px 16px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .bb-page-indicator {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
     }
     .bb-sign-area {
-      width: 240px;
-      min-height: 68px;
+      width: 230px;
+      min-height: 58px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: center;
+      margin-left: auto;
     }
-    .bb-sign-title { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+    .bb-sign-title { font-size: 13px; font-weight: 800; color: #0f172a; }
     .bb-sign-line {
       border-top: 1px dashed #64748b;
-      font-size: 11px;
+      font-size: 10.5px;
       color: #64748b;
       padding-top: 3px;
     }
 
     /* Preview Action Bar */
     .inv-actions {
-      max-width: 760px;
+      max-width: 750px;
       width: 100%;
       margin: 0 auto;
-      padding: 0 28px 28px;
+      padding: 14px 0 28px;
       display: none;
       flex-direction: column;
       gap: 12px;
@@ -887,7 +903,7 @@
       cursor: pointer;
     }
 
-    /* PDF Capture Mode (A5 default for Printer & Statement) */
+    /* A5 PDF Capture Mode (Printer Invoice & Payment Statement) */
     .pdf-capturing {
       max-width: 680px !important;
       width: 680px !important;
@@ -907,23 +923,19 @@
       object-fit: cover !important;
     }
 
-    /* PDF Capture Mode (A4 Bill Book for Commercial Invoice) */
-    .pdf-capturing-a4 {
-      max-width: 760px !important;
-      width: 760px !important;
-      min-height: auto !important;
-      height: auto !important;
-      margin: 0 auto !important;
-      border: none !important;
-      border-radius: 0 !important;
+    /* A4 Clean Capture Mode (Captures ONLY #commercialInvoiceSection without extra top banner/nav) */
+    .pdf-capture-a4-only {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 750px !important;
+      max-width: 750px !important;
     }
-    .pdf-capturing-a4 #topBannerWrapper,
-    .pdf-capturing-a4 #topNav {
-      display: none !important;
-    }
-    .pdf-capturing-a4 #commercialInvoiceSection {
+    .pdf-capture-a4-only .billbook-page {
       margin: 0 auto !important;
-      padding: 4px !important;
+    }
+    .pdf-capture-a4-only .billbook-page.page-break-after {
+      page-break-after: always;
+      break-after: page;
     }
 
     @media (max-width: 760px) {
@@ -1260,61 +1272,8 @@
       <div class="inv-footer">Thank you for choosing RRS FlexoraHub!</div>
     </div>
 
-    <!-- 3C. A4 BILL BOOK COMMERCIAL INVOICE PDF TEMPLATE -->
-    <div id="commercialInvoiceSection">
-      <div class="billbook-outer">
-        <div class="billbook-header-box">
-          <img src="Flexora%20HUB%20Banner.png" alt="RRS FlexoraHub Banner" />
-        </div>
-
-        <div class="billbook-meta-box">
-          <div class="bb-to-cell">
-            <div class="bb-to-line">To, <span id="cInvCustomer" style="font-weight:800; margin-left:6px;">-</span></div>
-            <div class="bb-to-subline"></div>
-          </div>
-          <div class="bb-right-meta">
-            <div class="bb-meta-row">Date : <span id="cInvDate" style="font-weight:700;"></span></div>
-            <div class="bb-meta-row">Invoice No. : <span id="cInvNo" style="color:rgb(3, 64, 171); font-weight:800;">[RRS-180]</span></div>
-          </div>
-        </div>
-
-        <div class="bb-table-box">
-          <table class="bb-table">
-            <thead>
-              <tr>
-                <th class="bb-col-sno">Sr.<br>No.</th>
-                <th class="bb-col-desc" style="text-align:center;">Description</th>
-                <th class="bb-col-qty">Qty.</th>
-                <th class="bb-col-rate">Rate</th>
-                <th class="bb-col-amt">Amount</th>
-              </tr>
-            </thead>
-            <tbody id="cInvProdBody"></tbody>
-            <tfoot>
-              <tr class="bb-summary-row" id="cInvSubTotalRow" style="display: none;">
-                <td colspan="4" style="text-align:right;">Total Amount</td>
-                <td class="bb-col-amt" id="cInvSubTotal">₹0</td>
-              </tr>
-              <tr class="bb-summary-row" id="cInvAdvanceRow" style="display: none;">
-                <td colspan="4" style="text-align:right;">Amount Received</td>
-                <td class="bb-col-amt" id="cInvAdvance" style="color:#059669;">₹0</td>
-              </tr>
-              <tr class="bb-total-final">
-                <td colspan="4" style="text-align:right;" id="cInvFinalLabel">Total</td>
-                <td class="bb-col-amt" id="cInvGrandTotal">₹0</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-
-        <div class="bb-footer-box">
-          <div class="bb-sign-area">
-            <div class="bb-sign-title">For, RRS FlexoraHub</div>
-            <div class="bb-sign-line">Authorised Signatory</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <!-- 3C. A4 MULTI-PAGE BILL BOOK COMMERCIAL INVOICE -->
+    <div id="commercialInvoiceSection"></div>
   </div>
 
   <!-- Preview Actions (Not included in PDF) -->
@@ -1655,6 +1614,137 @@
     return entries;
   }
 
+  // Builds paginated A4 Bill Book HTML (Max 12 items per page, totals & signature on last page)
+  function buildBillBookPages(containerEl, { customerName, dateStr, invoiceNo, items, grandTotal, paidAmount }) {
+    const ITEMS_PER_PAGE = 12;
+    const totalPages = Math.max(1, Math.ceil(items.length / ITEMS_PER_PAGE));
+    const balanceToPay = Math.max(0, +(grandTotal - paidAmount).toFixed(2));
+    let html = "";
+
+    for (let pageIdx = 0; pageIdx < totalPages; pageIdx++) {
+      const start = pageIdx * ITEMS_PER_PAGE;
+      const pageItems = items.slice(start, start + ITEMS_PER_PAGE);
+      const isLastPage = (pageIdx === totalPages - 1);
+      const pageBreakClass = !isLastPage ? " page-break-after" : "";
+
+      let rowsHtml = "";
+      pageItems.forEach((item, i) => {
+        const srNo = start + i + 1;
+        rowsHtml += `
+          <tr>
+            <td class="bb-col-sno">${srNo}</td>
+            <td class="bb-col-desc">${item.name}</td>
+            <td class="bb-col-qty">${item.qty}</td>
+            <td class="bb-col-rate">₹${item.price}</td>
+            <td class="bb-col-amt">₹${item.total}</td>
+          </tr>
+        `;
+      });
+
+      const fillerCount = ITEMS_PER_PAGE - pageItems.length;
+      for (let f = 0; f < fillerCount; f++) {
+        rowsHtml += `
+          <tr class="bb-filler-row">
+            <td class="bb-col-sno">&nbsp;</td>
+            <td class="bb-col-desc">&nbsp;</td>
+            <td class="bb-col-qty">&nbsp;</td>
+            <td class="bb-col-rate">&nbsp;</td>
+            <td class="bb-col-amt">&nbsp;</td>
+          </tr>
+        `;
+      }
+
+      let footerRowsHtml = "";
+      if (isLastPage) {
+        if (paidAmount > 0) {
+          footerRowsHtml = `
+            <tr class="bb-summary-row">
+              <td colspan="4" style="text-align:right;">Total Amount</td>
+              <td class="bb-col-amt">₹${grandTotal}</td>
+            </tr>
+            <tr class="bb-summary-row">
+              <td colspan="4" style="text-align:right;">Amount Received</td>
+              <td class="bb-col-amt" style="color:#059669;">₹${paidAmount}</td>
+            </tr>
+            <tr class="bb-total-final">
+              <td colspan="4" style="text-align:right;">Balance to Pay</td>
+              <td class="bb-col-amt">₹${balanceToPay}</td>
+            </tr>
+          `;
+        } else {
+          footerRowsHtml = `
+            <tr class="bb-total-final">
+              <td colspan="4" style="text-align:right;">Total</td>
+              <td class="bb-col-amt">₹${grandTotal}</td>
+            </tr>
+          `;
+        }
+      } else {
+        footerRowsHtml = `
+          <tr class="bb-summary-row">
+            <td colspan="5" style="text-align:right; color:#475569;">Continued on Page ${pageIdx + 2} of ${totalPages}...</td>
+          </tr>
+        `;
+      }
+
+      const bottomSectionHtml = isLastPage
+        ? `
+          <div class="bb-footer-box">
+            <div class="bb-page-indicator">${totalPages > 1 ? `Page ${pageIdx + 1} of ${totalPages}` : ""}</div>
+            <div class="bb-sign-area">
+              <div class="bb-sign-title">For, RRS FlexoraHub</div>
+              <div class="bb-sign-line">Authorised Signatory</div>
+            </div>
+          </div>
+        `
+        : `
+          <div class="bb-footer-box" style="padding: 8px 14px;">
+            <div class="bb-page-indicator">Page ${pageIdx + 1} of ${totalPages} — Continued Next Page</div>
+            <div style="font-size:12px; font-weight:700; color:#475569;">RRS FlexoraHub</div>
+          </div>
+        `;
+
+      html += `
+        <div class="billbook-page${pageBreakClass}">
+          <div class="billbook-header-box">
+            <img src="Flexora%20HUB%20Banner.png" alt="RRS FlexoraHub Banner" />
+          </div>
+
+          <div class="billbook-meta-box">
+            <div class="bb-to-cell">
+              <div class="bb-to-line">To, <span style="font-weight:800; margin-left:6px;">${customerName}</span></div>
+              <div class="bb-to-subline"></div>
+            </div>
+            <div class="bb-right-meta">
+              <div class="bb-meta-row">Date : <span style="font-weight:700;">${dateStr}</span></div>
+              <div class="bb-meta-row">Invoice No. : <span style="color:rgb(3, 64, 171); font-weight:800;">${invoiceNo}</span></div>
+            </div>
+          </div>
+
+          <div class="bb-table-box">
+            <table class="bb-table">
+              <thead>
+                <tr>
+                  <th class="bb-col-sno">S.No</th>
+                  <th class="bb-col-desc" style="text-align:center;">Description</th>
+                  <th class="bb-col-qty">Qty.</th>
+                  <th class="bb-col-rate">Rate</th>
+                  <th class="bb-col-amt">Amount</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+              <tfoot>${footerRowsHtml}</tfoot>
+            </table>
+          </div>
+
+          ${bottomSectionHtml}
+        </div>
+      `;
+    }
+
+    containerEl.innerHTML = html;
+  }
+
   async function savePrinterOnly() {
     if (!selectedInv) return;
     const custName = document.getElementById("editPrtCustName").value.trim();
@@ -1874,20 +1964,15 @@
       setTimeout(() => downloadPDF(), 350);
 
     } else {
-      // New A4 Bill Book Commercial Invoice Format
+      // Multi-Page A4 Bill Book Commercial Invoice (12 items per page, clean capture without top nav/banner!)
       currentPdfPageFormat = "a4";
       const custName = document.getElementById("editCommCustName").value.trim() || selectedInv.customerName;
       const grandTotal = Number(document.getElementById("editCommTotalInput").value) || 0;
       const addPay = parseFloat(document.getElementById("newPaymentInput").value) || 0;
       const totalPaid = +(selectedInv.receivedAmount + addPay).toFixed(2);
-      const balanceToPay = Math.max(0, +(grandTotal - totalPaid).toFixed(2));
 
       const safeCustomer = custName.replace(/[^a-zA-Z0-9 ]/g, "").trim();
       currentPdfFilename = safeCustomer + "_" + cleanInv + ".pdf";
-
-      document.getElementById("cInvNo").innerText = selectedInv.invoiceNo;
-      document.getElementById("cInvDate").innerText = cleanInvDate;
-      document.getElementById("cInvCustomer").innerText = custName;
 
       let items = [];
       const miniRows = document.querySelectorAll(".mini-prod-row");
@@ -1905,51 +1990,18 @@
         items = [{ name: "Commercial Order (" + selectedInv.invoiceNo + ")", qty: 1, price: grandTotal, total: grandTotal }];
       }
 
-      const tbody = document.getElementById("cInvProdBody");
-      tbody.innerHTML = "";
-      items.forEach((item, idx) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="bb-col-sno">${idx + 1}</td>
-          <td class="bb-col-desc">${item.name}</td>
-          <td class="bb-col-qty">${item.qty}</td>
-          <td class="bb-col-rate">₹${item.price}</td>
-          <td class="bb-col-amt">₹${item.total}</td>
-        `;
-        tbody.appendChild(tr);
+      const commContainer = document.getElementById("commercialInvoiceSection");
+      buildBillBookPages(commContainer, {
+        customerName: custName,
+        dateStr: cleanInvDate,
+        invoiceNo: selectedInv.invoiceNo,
+        items,
+        grandTotal,
+        paidAmount: totalPaid
       });
 
-      const minRows = 12;
-      const emptyNeeded = Math.max(2, minRows - items.length);
-      for (let r = 0; r < emptyNeeded; r++) {
-        const emptyTr = document.createElement("tr");
-        emptyTr.className = "bb-filler-row";
-        emptyTr.innerHTML = `
-          <td class="bb-col-sno">&nbsp;</td>
-          <td class="bb-col-desc">&nbsp;</td>
-          <td class="bb-col-qty">&nbsp;</td>
-          <td class="bb-col-rate">&nbsp;</td>
-          <td class="bb-col-amt">&nbsp;</td>
-        `;
-        tbody.appendChild(emptyTr);
-      }
-
-      if (totalPaid > 0) {
-        document.getElementById("cInvSubTotalRow").style.display = "table-row";
-        document.getElementById("cInvAdvanceRow").style.display = "table-row";
-        document.getElementById("cInvSubTotal").innerText = "₹" + grandTotal;
-        document.getElementById("cInvAdvance").innerText = "₹" + totalPaid;
-        document.getElementById("cInvFinalLabel").innerText = "Balance to Pay";
-        document.getElementById("cInvGrandTotal").innerText = "₹" + balanceToPay;
-      } else {
-        document.getElementById("cInvSubTotalRow").style.display = "none";
-        document.getElementById("cInvAdvanceRow").style.display = "none";
-        document.getElementById("cInvFinalLabel").innerText = "Total";
-        document.getElementById("cInvGrandTotal").innerText = "₹" + grandTotal;
-      }
-
       document.getElementById("previewStampToggleBox").style.display = "none";
-      document.getElementById("commercialInvoiceSection").style.display = "block";
+      commContainer.style.display = "block";
       document.getElementById("invActions").style.display = "flex";
       setTimeout(() => downloadPDF(), 350);
     }
@@ -2081,31 +2133,46 @@
   }
 
   function downloadPDF() {
-    const topNav = document.getElementById("topNav");
-    const container = document.getElementById("mainContainer");
-    const element = document.getElementById("pdfContent");
     const isA4 = currentPdfPageFormat === "a4";
 
     if (isA4) {
-      container.classList.add("pdf-capturing-a4");
+      // Capture ONLY #commercialInvoiceSection so top banner & Home nav never appear in PDF!
+      const commEl = document.getElementById("commercialInvoiceSection");
+      commEl.classList.add("pdf-capture-a4-only");
+
+      const opt = {
+        margin:       [7, 7, 7, 7],
+        filename:     currentPdfFilename,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak:    { mode: ['css', 'legacy'] }
+      };
+
+      html2pdf().set(opt).from(commEl).save().then(() => {
+        commEl.classList.remove("pdf-capture-a4-only");
+      });
     } else {
+      const topNav = document.getElementById("topNav");
+      const container = document.getElementById("mainContainer");
+      const element = document.getElementById("pdfContent");
+
       topNav.style.display = "none";
       container.classList.add("pdf-capturing");
+
+      const opt = {
+        margin:       8,
+        filename:     currentPdfFilename,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+        jsPDF:        { unit: 'mm', format: 'a5', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        container.classList.remove("pdf-capturing");
+        topNav.style.display = "flex";
+      });
     }
-
-    const opt = {
-      margin:       8,
-      filename:     currentPdfFilename,
-      image:        { type: 'jpeg', quality: 0.98 },
-      html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
-      jsPDF:        { unit: 'mm', format: currentPdfPageFormat, orientation: 'portrait' }
-    };
-
-    html2pdf().set(opt).from(element).save().then(() => {
-      container.classList.remove("pdf-capturing");
-      container.classList.remove("pdf-capturing-a4");
-      topNav.style.display = "flex";
-    });
   }
 
   loadAllInvoices(false);
