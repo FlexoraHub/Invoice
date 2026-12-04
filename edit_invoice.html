@@ -703,21 +703,21 @@
     }
 
     /* ==========================================================
-       3. A4 MULTI-PAGE BILL BOOK COMMERCIAL INVOICE (12 ITEMS / PAGE)
+       3. A4 MULTI-PAGE BILL BOOK COMMERCIAL INVOICE (BANNER-MATCHED 680px WIDTH)
        ========================================================== */
     #commercialInvoiceSection {
       display: none;
       width: 100%;
-      max-width: 750px;
+      max-width: 680px;
       margin: 18px auto;
       padding: 0;
     }
     .billbook-page {
       width: 100%;
-      max-width: 750px;
+      max-width: 680px;
       margin: 0 auto 22px;
       border: 2px solid #1e293b;
-      padding: 6px;
+      padding: 8px;
       background: #ffffff;
     }
     .billbook-page:last-child {
@@ -725,23 +725,21 @@
     }
     .billbook-header-box {
       border: 1.5px solid #1e293b;
-      border-radius: 9px;
+      border-radius: 8px;
       padding: 6px 10px;
       margin-bottom: 6px;
-      text-align: center;
+      background: #ffffff;
     }
     .billbook-header-box img {
       width: 100%;
-      max-height: 112px;
-      object-fit: contain;
+      height: auto;
       display: block;
-      margin: 0 auto;
     }
     .billbook-meta-box {
       border: 1.5px solid #1e293b;
-      border-radius: 9px;
+      border-radius: 8px;
       display: grid;
-      grid-template-columns: 1.65fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       margin-bottom: 6px;
       overflow: hidden;
     }
@@ -753,7 +751,7 @@
       justify-content: space-between;
     }
     .bb-to-line {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #0f172a;
       border-bottom: 1px solid #64748b;
@@ -761,10 +759,10 @@
       margin-bottom: 5px;
     }
     .bb-to-subline {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #475569;
       border-bottom: 1px solid #cbd5e1;
-      height: 16px;
+      height: 15px;
     }
     .bb-right-meta {
       display: flex;
@@ -772,94 +770,96 @@
       justify-content: center;
     }
     .bb-meta-row {
-      padding: 6px 12px;
-      font-size: 13px;
+      padding: 6px 10px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #0f172a;
+      white-space: nowrap;
     }
     .bb-meta-row:first-child {
       border-bottom: 1.5px solid #1e293b;
     }
     .bb-table-box {
       border: 1.5px solid #1e293b;
-      border-radius: 9px;
+      border-radius: 8px;
       overflow: hidden;
       margin-bottom: 6px;
     }
     .bb-table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
     }
     .bb-table th {
       background: #e2e8f0;
       color: #0f172a;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 7px 8px;
+      padding: 7px 6px;
       border-bottom: 1.5px solid #1e293b;
       border-right: 1.5px solid #1e293b;
       text-align: center;
     }
     .bb-table th:last-child { border-right: none; }
     .bb-table td {
-      font-size: 12px; /* Requested Font Size 12 */
+      font-size: 12px;
       color: #0f172a;
-      padding: 6px 8px;
+      padding: 5px 8px;
       border-right: 1.5px solid #1e293b;
       border-bottom: 1px solid #cbd5e1;
       vertical-align: middle;
       line-height: 1.35;
-      height: 29px;
+      height: 28px;
     }
     .bb-table td:last-child { border-right: none; }
-    .bb-col-sno  { width: 52px; text-align: center; font-weight: 700; }
-    .bb-col-desc { text-align: left; font-weight: 600; word-break: break-word; }
-    .bb-col-qty  { width: 65px; text-align: center; font-weight: 600; }
-    .bb-col-rate { width: 85px; text-align: right; font-weight: 600; }
-    .bb-col-amt  { width: 102px; text-align: right; font-weight: 700; }
-    .bb-filler-row td { height: 29px; border-bottom: 1px solid #f1f5f9; }
+    .bb-col-sno  { width: 48px; text-align: center; font-weight: 700; }
+    .bb-col-desc { text-align: left; font-weight: 600; word-wrap: break-word; overflow-wrap: break-word; }
+    .bb-col-qty  { width: 58px; text-align: center; font-weight: 600; }
+    .bb-col-rate { width: 82px; text-align: right; font-weight: 600; }
+    .bb-col-amt  { width: 96px; text-align: right; font-weight: 700; }
+    .bb-filler-row td { height: 28px; border-bottom: 1px solid #f1f5f9; }
     .bb-summary-row td {
       border-top: 1.5px solid #1e293b;
       border-bottom: 1px solid #1e293b;
       font-size: 12.5px;
       font-weight: 800;
-      padding: 6px 9px;
+      padding: 6px 8px;
       background: #f8fafc;
       height: auto;
     }
     .bb-total-final td {
       border-top: 1.5px solid #1e293b;
       border-bottom: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
-      padding: 7px 9px;
+      padding: 7px 8px;
       background: #eef4ff;
       color: rgb(3, 64, 171);
       height: auto;
     }
     .bb-footer-box {
       border: 1.5px solid #1e293b;
-      border-radius: 9px;
-      padding: 8px 16px;
+      border-radius: 8px;
+      padding: 8px 14px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
     }
     .bb-page-indicator {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #64748b;
     }
     .bb-sign-area {
-      width: 230px;
-      min-height: 58px;
+      width: 210px;
+      min-height: 54px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: center;
       margin-left: auto;
     }
-    .bb-sign-title { font-size: 13px; font-weight: 800; color: #0f172a; }
+    .bb-sign-title { font-size: 12.5px; font-weight: 800; color: #0f172a; }
     .bb-sign-line {
       border-top: 1px dashed #64748b;
       font-size: 10.5px;
@@ -869,7 +869,7 @@
 
     /* Preview Action Bar */
     .inv-actions {
-      max-width: 750px;
+      max-width: 680px;
       width: 100%;
       margin: 0 auto;
       padding: 14px 0 28px;
@@ -923,15 +923,17 @@
       object-fit: cover !important;
     }
 
-    /* A4 Clean Capture Mode (Captures ONLY #commercialInvoiceSection without extra top banner/nav) */
+    /* A4 Clean Capture Mode — Exact 680px width fits cleanly inside A4 with zero clipping */
     .pdf-capture-a4-only {
       margin: 0 !important;
       padding: 0 !important;
-      width: 750px !important;
-      max-width: 750px !important;
+      width: 680px !important;
+      max-width: 680px !important;
     }
     .pdf-capture-a4-only .billbook-page {
-      margin: 0 auto !important;
+      margin: 0 !important;
+      width: 680px !important;
+      max-width: 680px !important;
     }
     .pdf-capture-a4-only .billbook-page.page-break-after {
       page-break-after: always;
@@ -1614,7 +1616,6 @@
     return entries;
   }
 
-  // Builds paginated A4 Bill Book HTML (Max 12 items per page, totals & signature on last page)
   function buildBillBookPages(containerEl, { customerName, dateStr, invoiceNo, items, grandTotal, paidAmount }) {
     const ITEMS_PER_PAGE = 12;
     const totalPages = Math.max(1, Math.ceil(items.length / ITEMS_PER_PAGE));
@@ -1910,7 +1911,6 @@
     const cleanInvDate = formatCleanDayDate(selectedInv.invoiceDate);
 
     if (selectedInv.type === "printer") {
-      // Unchanged A5 Printer Invoice
       currentPdfPageFormat = "a5";
       const custName = document.getElementById("editPrtCustName").value.trim() || selectedInv.customerName;
       const jobName = document.getElementById("editPrtJobName").value.trim() || selectedInv.jobName;
@@ -1964,7 +1964,6 @@
       setTimeout(() => downloadPDF(), 350);
 
     } else {
-      // Multi-Page A4 Bill Book Commercial Invoice (12 items per page, clean capture without top nav/banner!)
       currentPdfPageFormat = "a4";
       const custName = document.getElementById("editCommCustName").value.trim() || selectedInv.customerName;
       const grandTotal = Number(document.getElementById("editCommTotalInput").value) || 0;
@@ -2136,15 +2135,14 @@
     const isA4 = currentPdfPageFormat === "a4";
 
     if (isA4) {
-      // Capture ONLY #commercialInvoiceSection so top banner & Home nav never appear in PDF!
       const commEl = document.getElementById("commercialInvoiceSection");
       commEl.classList.add("pdf-capture-a4-only");
 
       const opt = {
-        margin:       [7, 7, 7, 7],
+        margin:       [10, 10, 10, 10],
         filename:     currentPdfFilename,
         image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+        html2canvas:  { scale: 2, useCORS: true, scrollY: 0, windowWidth: 720 },
         jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
         pagebreak:    { mode: ['css', 'legacy'] }
       };
