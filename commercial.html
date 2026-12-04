@@ -276,18 +276,18 @@
     }
 
     /* ==========================================================
-       A4 MULTI-PAGE BILL BOOK INVOICE TEMPLATE (680px WIDTH)
+       A4 MULTI-PAGE BILL BOOK INVOICE TEMPLATE (672px INSIDE 680px)
        ========================================================== */
     #invoiceSection {
       display: none;
       width: 680px;
       max-width: 100%;
       margin: 18px auto;
-      padding: 0;
+      padding: 2px 4px;
       background: #ffffff;
     }
     .billbook-page {
-      width: 680px;
+      width: 672px;
       max-width: 100%;
       margin: 0 auto 22px;
       border: 2px solid #1e293b;
@@ -483,7 +483,7 @@
       cursor: pointer;
     }
 
-    /* Clean PDF Capture Mode — Fixes Blank Page Issue */
+    /* Clean PDF Capture Mode — 4px safety padding keeps right 2px border 100% visible */
     body.is-generating-pdf {
       display: block !important;
       padding: 0 !important;
@@ -497,6 +497,7 @@
       width: 680px !important;
       margin: 0 !important;
       min-height: auto !important;
+      overflow: visible !important;
     }
     body.is-generating-pdf #topBannerWrapper,
     body.is-generating-pdf #topNav,
@@ -505,12 +506,12 @@
     }
     body.is-generating-pdf #invoiceSection {
       margin: 0 !important;
-      padding: 0 !important;
+      padding: 2px 4px !important;
       width: 680px !important;
     }
     body.is-generating-pdf .billbook-page {
       margin: 0 !important;
-      width: 680px !important;
+      width: 672px !important;
     }
     body.is-generating-pdf .billbook-page.page-break-after {
       page-break-after: always;
