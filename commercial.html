@@ -276,7 +276,7 @@
     }
 
     /* ==========================================================
-       A4 MULTI-PAGE BILL BOOK INVOICE TEMPLATE (672px INSIDE 680px)
+       A4 MULTI-PAGE BILL BOOK INVOICE TEMPLATE (15 ITEMS / PAGE)
        ========================================================== */
     #invoiceSection {
       display: none;
@@ -291,7 +291,7 @@
       max-width: 100%;
       margin: 0 auto 22px;
       border: 2px solid #1e293b;
-      padding: 8px;
+      padding: 7px;
       background: #ffffff;
     }
     .billbook-page:last-child {
@@ -300,8 +300,8 @@
     .billbook-header-box {
       border: 1.5px solid #1e293b;
       border-radius: 8px;
-      padding: 6px 10px;
-      margin-bottom: 6px;
+      padding: 5px 10px;
+      margin-bottom: 5px;
       background: #ffffff;
     }
     .billbook-header-box img {
@@ -314,11 +314,11 @@
       border-radius: 8px;
       display: grid;
       grid-template-columns: 1.45fr 1fr;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       overflow: hidden;
     }
     .bb-to-cell {
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-right: 1.5px solid #1e293b;
       display: flex;
       flex-direction: column;
@@ -330,13 +330,13 @@
       color: #0f172a;
       border-bottom: 1px solid #64748b;
       padding-bottom: 4px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .bb-to-subline {
       font-size: 11px;
       color: #475569;
       border-bottom: 1px solid #cbd5e1;
-      height: 15px;
+      height: 14px;
     }
     .bb-right-meta {
       display: flex;
@@ -344,7 +344,7 @@
       justify-content: center;
     }
     .bb-meta-row {
-      padding: 6px 10px;
+      padding: 5px 10px;
       font-size: 12.5px;
       font-weight: 700;
       color: #0f172a;
@@ -354,12 +354,12 @@
       border-bottom: 1.5px solid #1e293b;
     }
 
-    /* Main Bill Book Table */
+    /* Main Bill Book Table (15 rows per page tuned for A4 height) */
     .bb-table-box {
       border: 1.5px solid #1e293b;
       border-radius: 8px;
       overflow: hidden;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .bb-table {
       width: 100%;
@@ -371,7 +371,7 @@
       color: #0f172a;
       font-size: 12.5px;
       font-weight: 800;
-      padding: 7px 6px;
+      padding: 6px 6px;
       border-bottom: 1.5px solid #1e293b;
       border-right: 1.5px solid #1e293b;
       text-align: center;
@@ -380,12 +380,12 @@
     .bb-table td {
       font-size: 12px;
       color: #0f172a;
-      padding: 5px 8px;
+      padding: 4px 8px;
       border-right: 1.5px solid #1e293b;
       border-bottom: 1px solid #cbd5e1;
       vertical-align: middle;
-      line-height: 1.35;
-      height: 27px;
+      line-height: 1.3;
+      height: 25px;
     }
     .bb-table td:last-child { border-right: none; }
     .bb-col-sno  { width: 48px; text-align: center; font-weight: 700; }
@@ -395,7 +395,7 @@
     .bb-col-amt  { width: 96px; text-align: right; font-weight: 700; }
 
     .bb-filler-row td {
-      height: 27px;
+      height: 25px;
       border-bottom: 1px solid #f1f5f9;
     }
     .bb-summary-row td {
@@ -403,7 +403,7 @@
       border-bottom: 1px solid #1e293b;
       font-size: 12.5px;
       font-weight: 800;
-      padding: 6px 8px;
+      padding: 5px 8px;
       background: #f8fafc;
       height: auto;
     }
@@ -412,29 +412,29 @@
       border-bottom: none;
       font-size: 13.5px;
       font-weight: 900;
-      padding: 7px 8px;
+      padding: 6px 8px;
       background: #eef4ff;
       color: rgb(3, 64, 171);
       height: auto;
     }
 
-    /* Bottom Footer Box — Extra Signing Space */
+    /* Bottom Footer Box — Extra Signing Space & Multi-Page Indicator */
     .bb-footer-box {
       border: 1.5px solid #1e293b;
       border-radius: 8px;
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
     }
     .bb-page-indicator {
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: rgb(3, 64, 171);
     }
     .bb-sign-area {
       width: 230px;
-      min-height: 88px;
+      min-height: 76px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -483,7 +483,7 @@
       cursor: pointer;
     }
 
-    /* Clean PDF Capture Mode — 4px safety padding keeps right 2px border 100% visible */
+    /* Clean PDF Capture Mode */
     body.is-generating-pdf {
       display: block !important;
       padding: 0 !important;
@@ -672,8 +672,9 @@
     return grandTotal;
   }
 
+  // Builds paginated A4 Bill Book HTML (15 items per page; page indicator only when > 1 page)
   function buildBillBookPages(containerEl, { customerName, dateStr, invoiceNo, items, grandTotal, paidAmount }) {
-    const ITEMS_PER_PAGE = 12;
+    const ITEMS_PER_PAGE = 15;
     const totalPages = Math.max(1, Math.ceil(items.length / ITEMS_PER_PAGE));
     const balanceToPay = Math.max(0, +(grandTotal - paidAmount).toFixed(2));
     let html = "";
@@ -683,6 +684,7 @@
       const pageItems = items.slice(start, start + ITEMS_PER_PAGE);
       const isLastPage = (pageIdx === totalPages - 1);
       const pageBreakClass = !isLastPage ? " page-break-after" : "";
+      const pageLabel = totalPages > 1 ? `Page ${pageIdx + 1} of ${totalPages}` : "";
 
       let rowsHtml = "";
       pageItems.forEach((item, i) => {
@@ -747,7 +749,7 @@
       const bottomSectionHtml = isLastPage
         ? `
           <div class="bb-footer-box">
-            <div class="bb-page-indicator">${totalPages > 1 ? `Page ${pageIdx + 1} of ${totalPages}` : ""}</div>
+            <div class="bb-page-indicator">${pageLabel}</div>
             <div class="bb-sign-area">
               <div class="bb-sign-title">For, RRS FlexoraHub</div>
               <div class="bb-sign-line">Authorised Signatory</div>
@@ -756,7 +758,7 @@
         `
         : `
           <div class="bb-footer-box" style="padding: 8px 14px;">
-            <div class="bb-page-indicator">Page ${pageIdx + 1} of ${totalPages} — Continued Next Page</div>
+            <div class="bb-page-indicator">${pageLabel} — Continued Next Page</div>
             <div style="font-size:12px; font-weight:700; color:#475569;">RRS FlexoraHub</div>
           </div>
         `;
@@ -808,7 +810,7 @@
     document.body.classList.add("is-generating-pdf");
 
     const opt = {
-      margin:       [10, 14, 10, 14],
+      margin:       [8, 14, 8, 14],
       filename:     currentPdfFilename,
       image:        { type: 'jpeg', quality: 0.98 },
       html2canvas:  { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
