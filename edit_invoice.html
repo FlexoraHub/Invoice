@@ -703,7 +703,7 @@
     }
 
     /* ==========================================================
-       3. FULL-PAGE A4 BILL BOOK COMMERCIAL INVOICE (20 ITEMS / STRETCHED TABLE / BOTTOM SIGN)
+       3. FULL-PAGE A4 BILL BOOK COMMERCIAL INVOICE (EQUAL TOP & BOTTOM MARGINS)
        ========================================================== */
     #commercialInvoiceSection {
       display: none;
@@ -716,7 +716,7 @@
     .billbook-page {
       width: 672px;
       max-width: 100%;
-      height: 925px; /* Full A4 Printable Height */
+      height: 1024px; /* Matches exact A4 aspect ratio (182mm x 281mm) so Top & Bottom margins are equal */
       margin: 0 auto 22px;
       border: 2px solid #1e293b;
       padding: 7px;
@@ -757,7 +757,7 @@
       justify-content: space-between;
     }
     .bb-to-line {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #0f172a;
       border-bottom: 1px solid #64748b;
@@ -777,7 +777,7 @@
     }
     .bb-meta-row {
       padding: 5px 10px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #0f172a;
       white-space: nowrap;
@@ -786,7 +786,7 @@
       border-bottom: 1.5px solid #1e293b;
     }
 
-    /* Stretched Description Table Box — Fills all space down to Bottom Sign Box */
+    /* Stretched Description Table Box — Font Size Increased by 1 Step (13px) */
     .bb-table-box {
       border: 1.5px solid #1e293b;
       border-radius: 8px;
@@ -805,31 +805,31 @@
     .bb-table th {
       background: #e2e8f0;
       color: #0f172a;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       padding: 6px 6px;
       border-bottom: 1.5px solid #1e293b;
       border-right: 1.5px solid #1e293b;
       text-align: center;
-      height: 30px;
+      height: 31px;
     }
     .bb-table th:last-child { border-right: none; }
     .bb-table td {
-      font-size: 12px;
+      font-size: 13px; /* Increased 1 step from 12px to 13px */
       color: #0f172a;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-right: 1.5px solid #1e293b;
       border-bottom: 1px solid #cbd5e1;
       vertical-align: middle;
-      line-height: 1.25;
-      height: 22px;
+      line-height: 1.3;
+      height: 24px;
     }
     .bb-table td:last-child { border-right: none; }
     .bb-col-sno  { width: 48px; text-align: center; font-weight: 700; }
     .bb-col-desc { text-align: left; font-weight: 600; word-wrap: break-word; overflow-wrap: break-word; }
     .bb-col-qty  { width: 58px; text-align: center; font-weight: 600; }
-    .bb-col-rate { width: 82px; text-align: right; font-weight: 600; }
-    .bb-col-amt  { width: 96px; text-align: right; font-weight: 700; }
+    .bb-col-rate { width: 84px; text-align: right; font-weight: 600; }
+    .bb-col-amt  { width: 98px; text-align: right; font-weight: 700; }
 
     .bb-stretch-row td {
       height: 100%;
@@ -839,24 +839,24 @@
     .bb-summary-row td {
       border-top: 1.5px solid #1e293b;
       border-bottom: 1px solid #1e293b;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
-      padding: 5px 8px;
+      padding: 6px 8px;
       background: #f8fafc;
-      height: 26px;
+      height: 28px;
     }
     .bb-total-final td {
       border-top: 1.5px solid #1e293b;
       border-bottom: none;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 900;
-      padding: 6px 8px;
+      padding: 7px 8px;
       background: #eef4ff;
       color: rgb(3, 64, 171);
-      height: 30px;
+      height: 32px;
     }
 
-    /* Bottom Footer Box — Pinned to Bottom of A4 Page */
+    /* Bottom Footer Box — Pinned to Exact Bottom of A4 Page */
     .bb-footer-box {
       border: 1.5px solid #1e293b;
       border-radius: 8px;
@@ -868,23 +868,23 @@
       margin-top: auto;
     }
     .bb-page-indicator {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       color: rgb(3, 64, 171);
     }
     .bb-sign-area {
-      width: 230px;
-      min-height: 76px;
+      width: 240px;
+      min-height: 78px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: center;
       margin-left: auto;
     }
-    .bb-sign-title { font-size: 13px; font-weight: 800; color: #0f172a; }
+    .bb-sign-title { font-size: 13.5px; font-weight: 800; color: #0f172a; }
     .bb-sign-line {
       border-top: 1px dashed #64748b;
-      font-size: 11px;
+      font-size: 11.5px;
       color: #64748b;
       padding-top: 4px;
     }
@@ -968,13 +968,13 @@
     }
     body.is-generating-a4 #commercialInvoiceSection {
       margin: 0 !important;
-      padding: 2px 4px !important;
+      padding: 0 4px !important;
       width: 680px !important;
     }
     body.is-generating-a4 .billbook-page {
       margin: 0 !important;
       width: 672px !important;
-      height: 925px !important;
+      height: 1024px !important;
     }
     body.is-generating-a4 .billbook-page.page-break-after {
       page-break-after: always;
@@ -1657,7 +1657,6 @@
     return entries;
   }
 
-  // Builds Full-Page A4 Bill Book HTML (20 items/page, stretched table, signature pinned at bottom)
   function buildBillBookPages(containerEl, { customerName, dateStr, invoiceNo, items, grandTotal, paidAmount }) {
     const ITEMS_PER_PAGE = 20;
     const totalPages = Math.max(1, Math.ceil(items.length / ITEMS_PER_PAGE));
@@ -1685,7 +1684,6 @@
         `;
       });
 
-      // Stretched blank column row fills remaining table height down to the bottom signature box
       rowsHtml += `
         <tr class="bb-stretch-row">
           <td class="bb-col-sno">&nbsp;</td>
@@ -1742,7 +1740,7 @@
         : `
           <div class="bb-footer-box" style="padding: 10px 14px;">
             <div class="bb-page-indicator">${pageLabel} — Continued Next Page</div>
-            <div style="font-size:12px; font-weight:700; color:#475569;">RRS FlexoraHub</div>
+            <div style="font-size:12.5px; font-weight:700; color:#475569;">RRS FlexoraHub</div>
           </div>
         `;
 
@@ -2180,8 +2178,9 @@
       window.scrollTo(0, 0);
       document.body.classList.add("is-generating-a4");
 
+      // 8mm Top & 8mm Bottom margin + 281mm (1024px) content = exact 297mm A4 sheet!
       const opt = {
-        margin:       [6, 14, 6, 14],
+        margin:       [8, 14, 8, 14],
         filename:     currentPdfFilename,
         image:        { type: 'jpeg', quality: 0.98 },
         html2canvas:  { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
