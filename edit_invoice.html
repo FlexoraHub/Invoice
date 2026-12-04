@@ -703,18 +703,18 @@
     }
 
     /* ==========================================================
-       3. A4 MULTI-PAGE BILL BOOK COMMERCIAL INVOICE (680px WIDTH)
+       3. A4 MULTI-PAGE BILL BOOK COMMERCIAL INVOICE (672px INSIDE 680px)
        ========================================================== */
     #commercialInvoiceSection {
       display: none;
       width: 680px;
       max-width: 100%;
       margin: 18px auto;
-      padding: 0;
+      padding: 2px 4px;
       background: #ffffff;
     }
     .billbook-page {
-      width: 680px;
+      width: 672px;
       max-width: 100%;
       margin: 0 auto 22px;
       border: 2px solid #1e293b;
@@ -926,7 +926,7 @@
       object-fit: cover !important;
     }
 
-    /* A4 Clean Capture Mode — Fixes Blank White Page Issue */
+    /* A4 Clean Capture Mode — 4px safety padding keeps right 2px border 100% visible */
     body.is-generating-a4 {
       display: block !important;
       padding: 0 !important;
@@ -940,6 +940,7 @@
       width: 680px !important;
       margin: 0 !important;
       min-height: auto !important;
+      overflow: visible !important;
     }
     body.is-generating-a4 #topBannerWrapper,
     body.is-generating-a4 #topNav,
@@ -948,12 +949,12 @@
     }
     body.is-generating-a4 #commercialInvoiceSection {
       margin: 0 !important;
-      padding: 0 !important;
+      padding: 2px 4px !important;
       width: 680px !important;
     }
     body.is-generating-a4 .billbook-page {
       margin: 0 !important;
-      width: 680px !important;
+      width: 672px !important;
     }
     body.is-generating-a4 .billbook-page.page-break-after {
       page-break-after: always;
