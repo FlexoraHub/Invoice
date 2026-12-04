@@ -276,140 +276,179 @@
       font-weight: 600;
     }
 
-    /* INVOICE TEMPLATE STYLES */
+    /* ==========================================================
+       A4 BILL BOOK INVOICE TEMPLATE (LIKE REFERENCE IMAGE)
+       ========================================================== */
     #invoiceSection {
       display: none;
       width: 100%;
-      max-width: 680px;
+      max-width: 760px;
+      margin: 18px auto;
+      padding: 10px;
+    }
+    .billbook-outer {
+      border: 2px solid #1e293b;
+      padding: 6px;
+      background: #ffffff;
+    }
+    .billbook-header-box {
+      border: 1.5px solid #1e293b;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .billbook-header-box img {
+      width: 100%;
+      max-height: 130px;
+      object-fit: contain;
+      display: block;
       margin: 0 auto;
-      padding: 20px 28px 28px;
     }
-    .inv-header {
+    .billbook-meta-box {
+      border: 1.5px solid #1e293b;
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+    .bb-to-cell {
+      padding: 10px 14px;
+      border-right: 1.5px solid #1e293b;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px dashed #cbd5e1;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
     }
-    .inv-title {
-      font-size: 21px;
-      font-weight: 800;
-      color: rgb(3, 64, 171);
-      letter-spacing: 0.5px;
-    }
-    .inv-meta {
-      font-size: 13px;
-      color: #64748b;
-      text-align: right;
-    }
-    .inv-customer-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 6px;
-      border-bottom: 1.5px solid #e2e8f0;
-      margin-bottom: 18px;
-      font-size: 15px;
-    }
-    .inv-customer-line span {
-      color: #475569;
-      font-weight: 600;
-    }
-    .inv-customer-line strong {
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 16px;
-    }
-    .inv-section-heading {
+    .bb-to-line {
       font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: rgb(3, 64, 171);
-      margin: 0 0 8px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid #64748b;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
     }
-    .inv-prod-table {
+    .bb-to-subline {
+      font-size: 12.5px;
+      color: #475569;
+      border-bottom: 1px solid #cbd5e1;
+      height: 18px;
+    }
+    .bb-right-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .bb-meta-row {
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .bb-meta-row:first-child {
+      border-bottom: 1.5px solid #1e293b;
+    }
+
+    /* Main Bill Book Table */
+    .bb-table-box {
+      border: 1.5px solid #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .bb-table {
       width: 100%;
       border-collapse: collapse;
     }
-    .inv-prod-table th {
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 10px 8px;
-      border-top: 1px solid #cbd5e1;
-      border-bottom: 1.5px solid #cbd5e1;
-    }
-    .inv-prod-table td {
-      padding: 11px 8px;
-      border-bottom: 1px solid #e2e8f0;
-      font-size: 14.5px;
+    .bb-table th {
+      background: #e2e8f0;
       color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 8px 8px;
+      border-bottom: 1.5px solid #1e293b;
+      border-right: 1.5px solid #1e293b;
+      text-align: center;
     }
-    .col-sno { width: 52px; text-align: left; font-weight: 700; color: #475569 !important; }
-    .col-name { text-align: left; font-weight: 600; }
-    .col-qtyprice { text-align: right; color: #334155 !important; font-weight: 600; }
-    .col-total { text-align: right; font-weight: 700; }
+    .bb-table th:last-child {
+      border-right: none;
+    }
+    .bb-table td {
+      font-size: 12px; /* Requested Font Size 12 */
+      color: #0f172a;
+      padding: 7px 9px;
+      border-right: 1.5px solid #1e293b;
+      border-bottom: 1px solid #cbd5e1;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+    .bb-table td:last-child {
+      border-right: none;
+    }
+    .bb-col-sno  { width: 54px; text-align: center; font-weight: 700; }
+    .bb-col-desc { text-align: left; font-weight: 600; word-break: break-word; }
+    .bb-col-qty  { width: 68px; text-align: center; font-weight: 600; }
+    .bb-col-rate { width: 88px; text-align: right; font-weight: 600; }
+    .bb-col-amt  { width: 105px; text-align: right; font-weight: 700; }
 
-    .inv-summary-block {
-      margin-top: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .bb-filler-row td {
+      height: 26px;
+      border-bottom: none;
     }
-    .inv-sub-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 18px;
+    .bb-summary-row td {
+      border-top: 1.5px solid #1e293b;
+      border-bottom: 1px solid #1e293b;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 9px;
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      font-size: 15px;
     }
-    .inv-sub-row span {
-      font-weight: 600;
-      color: #475569;
-    }
-    .inv-sub-row strong {
-      font-size: 17px;
-      color: #0f172a;
-    }
-    .inv-total-row {
+    .bb-total-final td {
+      border-top: 1.5px solid #1e293b;
+      border-bottom: none;
+      font-size: 14.5px;
+      font-weight: 900;
+      padding: 8px 9px;
       background: #eef4ff;
-      border-radius: 10px;
-      padding: 15px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border: 1.5px solid #bfdbfe;
-    }
-    .inv-total-row span {
-      font-size: 16px;
-      font-weight: 700;
-      color: #1e3a8a;
-    }
-    .inv-total-row strong {
-      font-size: 24px;
       color: rgb(3, 64, 171);
     }
-    .inv-footer {
+
+    /* Bottom Footer Box (Sign Space Only - No Rs. in Words) */
+    .bb-footer-box {
+      border: 1.5px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .bb-sign-area {
+      width: 240px;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       text-align: center;
-      font-size: 13px;
+    }
+    .bb-sign-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .bb-sign-line {
+      border-top: 1px dashed #64748b;
+      font-size: 11px;
       color: #64748b;
-      margin-top: 18px;
+      padding-top: 3px;
     }
 
     .inv-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      max-width: 680px;
+      max-width: 760px;
       width: 100%;
       margin: 0 auto;
-      padding: 0 28px 28px;
+      padding: 0 10px 28px;
     }
     .btn-print {
       padding: 13px;
@@ -432,24 +471,23 @@
       cursor: pointer;
     }
 
-    /* PDF Capture Mode */
+    /* A4 PDF Capture Mode */
     .pdf-capturing {
-      max-width: 680px !important;
-      width: 680px !important;
+      max-width: 760px !important;
+      width: 760px !important;
       min-height: auto !important;
       height: auto !important;
       margin: 0 auto !important;
       border: none !important;
       border-radius: 0 !important;
     }
-    .pdf-capturing .banner-wrapper {
-      padding: 0 28px 6px !important;
-      border-bottom: none !important;
+    .pdf-capturing #topBannerWrapper,
+    .pdf-capturing #topNav {
+      display: none !important;
     }
-    .pdf-capturing .banner-img {
-      max-height: none !important;
-      width: 100% !important;
-      object-fit: cover !important;
+    .pdf-capturing #invoiceSection {
+      margin: 0 auto !important;
+      padding: 4px !important;
     }
 
     @media (max-width: 820px) {
@@ -458,6 +496,8 @@
       .bottom-bar { flex-direction: column; }
       .summary-box { justify-content: space-around; }
       .advance-box, .action-right { width: 100%; }
+      .billbook-meta-box { grid-template-columns: 1fr; }
+      .bb-to-cell { border-right: none; border-bottom: 1.5px solid #1e293b; }
     }
   </style>
 </head>
@@ -465,7 +505,7 @@
 
 <div class="website-container" id="mainContainer">
   <div id="pdfContent" style="background: #ffffff; width: 100%; flex: 1; display: flex; flex-direction: column;">
-    <div class="banner-wrapper">
+    <div class="banner-wrapper" id="topBannerWrapper">
       <img src="Flexora%20HUB%20Banner.png" alt="Flexora HUB Banner" class="banner-img" />
     </div>
 
@@ -507,58 +547,71 @@
       </div>
     </div>
 
-    <!-- INVOICE TEMPLATE SECTION -->
+    <!-- A4 BILL BOOK INVOICE TEMPLATE SECTION -->
     <div id="invoiceSection">
-      <div class="inv-header">
-        <div class="inv-title">INVOICE</div>
-        <div class="inv-meta">
-          <div id="invNo" style="font-weight: 700; color: #0f172a; font-size: 14px;">[RRS-175]</div>
-          <div id="invDate"></div>
+      <div class="billbook-outer">
+        <!-- 1. Flexora HUB Banner Header -->
+        <div class="billbook-header-box">
+          <img src="Flexora%20HUB%20Banner.png" alt="RRS FlexoraHub Banner" />
+        </div>
+
+        <!-- 2. To (Customer Name) | Date & Invoice No -->
+        <div class="billbook-meta-box">
+          <div class="bb-to-cell">
+            <div class="bb-to-line">To, <span id="invCustomer" style="font-weight:800; margin-left:6px;">-</span></div>
+            <div class="bb-to-subline"></div>
+          </div>
+          <div class="bb-right-meta">
+            <div class="bb-meta-row">Date : <span id="invDate" style="font-weight:700;"></span></div>
+            <div class="bb-meta-row">Invoice No. : <span id="invNo" style="color:rgb(3, 64, 171); font-weight:800;">[RRS-175]</span></div>
+          </div>
+        </div>
+
+        <!-- 3. Sr. No. | Description (12px) | Qty. | Rate | Amount -->
+        <div class="bb-table-box">
+          <table class="bb-table">
+            <thead>
+              <tr>
+                <th class="bb-col-sno">Sr.<br>No.</th>
+                <th class="bb-col-desc" style="text-align:center;">Description</th>
+                <th class="bb-col-qty">Qty.</th>
+                <th class="bb-col-rate">Rate</th>
+                <th class="bb-col-amt">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="invProdBody"></tbody>
+            <tfoot>
+              <!-- Shown when Advance > 0 -->
+              <tr class="bb-summary-row" id="invSubTotalRow" style="display: none;">
+                <td colspan="4" style="text-align:right;">Total Amount</td>
+                <td class="bb-col-amt" id="invSubTotal">₹0</td>
+              </tr>
+              <tr class="bb-summary-row" id="invAdvanceRow" style="display: none;">
+                <td colspan="4" style="text-align:right;">Advance Received</td>
+                <td class="bb-col-amt" id="invAdvance" style="color:#059669;">₹0</td>
+              </tr>
+              <tr class="bb-total-final">
+                <td colspan="4" style="text-align:right;" id="invFinalLabel">Total</td>
+                <td class="bb-col-amt" id="invGrandTotal">₹0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- 4. Bottom Sign Box Only (No Rs. in Words) -->
+        <div class="bb-footer-box">
+          <div class="bb-sign-area">
+            <div class="bb-sign-title">For, RRS FlexoraHub</div>
+            <div class="bb-sign-line">Authorised Signatory</div>
+          </div>
         </div>
       </div>
-
-      <div class="inv-customer-line">
-        <span>Name of the Customer</span>
-        <strong id="invCustomer">-</strong>
-      </div>
-
-      <div class="inv-section-heading">List of Products</div>
-      <table class="inv-prod-table">
-        <thead>
-          <tr>
-            <th class="col-sno">S.No</th>
-            <th class="col-name">Product Name</th>
-            <th class="col-qtyprice">Qty × Price</th>
-            <th class="col-total">Total</th>
-          </tr>
-        </thead>
-        <tbody id="invProdBody"></tbody>
-      </table>
-
-      <div class="inv-summary-block">
-        <div class="inv-sub-row" id="invSubTotalRow" style="display: none;">
-          <span>Total Amount</span>
-          <strong id="invSubTotal">₹0</strong>
-        </div>
-
-        <div class="inv-sub-row" id="invAdvanceRow" style="display: none;">
-          <span>Advance Received from Customer</span>
-          <strong id="invAdvance" style="color: #059669;">₹0</strong>
-        </div>
-
-        <div class="inv-total-row">
-          <span id="invFinalLabel">Total Amount</span>
-          <strong id="invGrandTotal">₹0</strong>
-        </div>
-      </div>
-
-      <div class="inv-footer">Thank you for choosing RRS FlexoraHub!</div>
     </div>
   </div>
 
   <!-- Action Buttons -->
   <div class="inv-actions" id="invActions" style="display: none;">
-    <button type="button" class="btn-print" onclick="downloadPDF()">Download PDF Again</button>
+    <button type="button" class="btn-print" onclick="downloadPDF()">Download A4 PDF Again</button>
     <button type="button" class="btn-new" onclick="newEntry()">+ New Entry</button>
   </div>
 </div>
@@ -652,11 +705,9 @@
   }
 
   function downloadPDF() {
-    const topNav = document.getElementById("topNav");
     const container = document.getElementById("mainContainer");
     const element = document.getElementById("pdfContent");
 
-    topNav.style.display = "none";
     container.classList.add("pdf-capturing");
 
     const opt = {
@@ -664,12 +715,11 @@
       filename:     currentPdfFilename,
       image:        { type: 'jpeg', quality: 0.98 },
       html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
-      jsPDF:        { unit: 'mm', format: 'a5', orientation: 'portrait' }
+      jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
     };
 
     html2pdf().set(opt).from(element).save().then(() => {
       container.classList.remove("pdf-capturing");
-      topNav.style.display = "flex";
     });
   }
 
@@ -712,7 +762,7 @@
     }
 
     btn.disabled = true;
-    btn.innerText = "Saving & Downloading PDF...";
+    btn.innerText = "Saving & Downloading A4 PDF...";
     statusEl.innerText = "";
 
     try {
@@ -747,18 +797,35 @@
       items.forEach((item, idx) => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td class="col-sno">${idx + 1}</td>
-          <td class="col-name">${item.name}</td>
-          <td class="col-qtyprice">${item.qty} × ₹${item.price}</td>
-          <td class="col-total">₹${item.total}</td>
+          <td class="bb-col-sno">${idx + 1}</td>
+          <td class="bb-col-desc">${item.name}</td>
+          <td class="bb-col-qty">${item.qty}</td>
+          <td class="bb-col-rate">₹${item.price}</td>
+          <td class="bb-col-amt">₹${item.total}</td>
         `;
         tbody.appendChild(tr);
       });
 
+      // Add clean bill-book vertical spacing rows so A4 bill looks balanced regardless of item count
+      const minRows = 12;
+      const emptyNeeded = Math.max(2, minRows - items.length);
+      for (let r = 0; r < emptyNeeded; r++) {
+        const emptyTr = document.createElement("tr");
+        emptyTr.className = "bb-filler-row";
+        emptyTr.innerHTML = `
+          <td class="bb-col-sno">&nbsp;</td>
+          <td class="bb-col-desc">&nbsp;</td>
+          <td class="bb-col-qty">&nbsp;</td>
+          <td class="bb-col-rate">&nbsp;</td>
+          <td class="bb-col-amt">&nbsp;</td>
+        `;
+        tbody.appendChild(emptyTr);
+      }
+
       if (advanceVal > 0) {
         const balanceToPay = +(grandTotal - advanceVal).toFixed(2);
-        document.getElementById("invSubTotalRow").style.display = "flex";
-        document.getElementById("invAdvanceRow").style.display = "flex";
+        document.getElementById("invSubTotalRow").style.display = "table-row";
+        document.getElementById("invAdvanceRow").style.display = "table-row";
         document.getElementById("invSubTotal").innerText = "₹" + grandTotal;
         document.getElementById("invAdvance").innerText = "₹" + advanceVal;
         document.getElementById("invFinalLabel").innerText = "Balance to Pay";
@@ -766,7 +833,7 @@
       } else {
         document.getElementById("invSubTotalRow").style.display = "none";
         document.getElementById("invAdvanceRow").style.display = "none";
-        document.getElementById("invFinalLabel").innerText = "Total Amount";
+        document.getElementById("invFinalLabel").innerText = "Total";
         document.getElementById("invGrandTotal").innerText = "₹" + grandTotal;
       }
 
