@@ -79,14 +79,55 @@
       display: flex;
       flex-direction: column;
     }
-    h2 {
-      margin: 0 0 18px;
-      color: rgb(3, 64, 171);
-      font-size: 22px;
-      text-align: center;
-      letter-spacing: 0.3px;
+
+    /* Form Header with Draft Status & Clear Draft Button */
+    .form-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       border-bottom: 1.5px solid #eef4ff;
       padding-bottom: 10px;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .form-title-bar h2 {
+      margin: 0;
+      color: rgb(3, 64, 171);
+      font-size: 22px;
+      letter-spacing: 0.3px;
+      border: none;
+      padding: 0;
+    }
+    .draft-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .draft-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #059669;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 11px;
+      border-radius: 99px;
+      display: none;
+    }
+    .btn-clear-draft {
+      padding: 7px 14px;
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1.5px solid #fecaca;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-clear-draft:hover {
+      background: #dc2626;
+      color: #ffffff;
     }
 
     .customer-row {
@@ -289,7 +330,7 @@
     .billbook-page {
       width: 672px;
       max-width: 100%;
-      height: 1024px; /* Matches exact A4 aspect ratio (182mm x 281mm) so Top & Bottom margins are equal */
+      height: 1024px;
       margin: 0 auto 22px;
       border: 2px solid #1e293b;
       padding: 7px;
@@ -359,7 +400,7 @@
       border-bottom: 1.5px solid #1e293b;
     }
 
-    /* Stretched Description Table Box — Font Size Increased by 1 Step (13px) */
+    /* Stretched Description Table Box */
     .bb-table-box {
       border: 1.5px solid #1e293b;
       border-radius: 8px;
@@ -388,7 +429,7 @@
     }
     .bb-table th:last-child { border-right: none; }
     .bb-table td {
-      font-size: 13px; /* Increased 1 step from 12px to 13px */
+      font-size: 13px;
       color: #0f172a;
       padding: 4px 8px;
       border-right: 1.5px solid #1e293b;
@@ -404,7 +445,6 @@
     .bb-col-rate { width: 84px; text-align: right; font-weight: 600; }
     .bb-col-amt  { width: 98px; text-align: right; font-weight: 700; }
 
-    /* Stretched Empty Column Space Row */
     .bb-stretch-row td {
       height: 100%;
       border-bottom: none;
@@ -558,11 +598,17 @@
 
   <!-- FORM SECTION -->
   <div class="content-area" id="formSection">
-    <h2>Products & Invoice Entry</h2>
+    <div class="form-title-bar">
+      <h2>Products & Invoice Entry</h2>
+      <div class="draft-controls">
+        <span class="draft-badge" id="draftBadge">✓ Draft Saved</span>
+        <button type="button" class="btn-clear-draft" onclick="clearCommercialDraft()">🗑 Clear Draft</button>
+      </div>
+    </div>
 
     <div class="customer-row">
       <label>Name of the Customer</label>
-      <input type="text" id="customerName" placeholder="Enter Customer Name" />
+      <input type="text" id="customerName" placeholder="Enter Customer Name" oninput="saveCommercialDraft()" />
     </div>
 
     <div class="products-header">
@@ -579,7 +625,7 @@
 
       <div class="advance-box">
         <label for="advanceAmount">Advance Amount (₹) <span style="font-weight:400;color:#64748b;">(Optional)</span></label>
-        <input type="number" id="advanceAmount" min="0" step="0.01" placeholder="0" />
+        <input type="number" id="advanceAmount" min="0" step="0.01" placeholder="0" oninput="saveCommercialDraft()" />
       </div>
 
       <div class="action-right">
@@ -601,9 +647,121 @@
 
 <script>
   const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz4j7HZ71_STCQsKmZZWhnrVFhkENWNeHzfmM7Q4DbPAyPKYCogeENa7wvl6H8z8BNu/exec";
+  const DRAFT_STORAGE_KEY = "rrs_commercial_invoice_draft_v1";
 
   let rowCounter = 0;
   let currentPdfFilename = "Invoice.pdf";
+  let isRestoringDraft = false;
+  let draftBadgeTimer = null;
+
+  function escapeAttr(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function showDraftIndicator(text) {
+    const badge = document.getElementById("draftBadge");
+    if (!badge) return;
+    badge.innerText = text;
+    badge.style.display = "inline-block";
+    clearTimeout(draftBadgeTimer);
+    draftBadgeTimer = setTimeout(() => {
+      badge.style.display = "none";
+    }, 2500);
+  }
+
+  function saveCommercialDraft() {
+    if (isRestoringDraft) return;
+    const customerName = document.getElementById("customerName").value;
+    const advanceAmount = document.getElementById("advanceAmount").value;
+    const rows = document.querySelectorAll(".product-row");
+    const items = [];
+
+    rows.forEach(row => {
+      items.push({
+        name: row.querySelector(".prod-name").value,
+        qty: row.querySelector(".prod-qty").value,
+        price: row.querySelector(".prod-price").value
+      });
+    });
+
+    const hasContent =
+      customerName.trim() !== "" ||
+      advanceAmount.trim() !== "" ||
+      items.length > 1 ||
+      items.some(it => it.name.trim() !== "" || it.price.trim() !== "");
+
+    if (!hasContent) {
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+      document.getElementById("draftBadge").style.display = "none";
+      return;
+    }
+
+    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
+      customerName,
+      advanceAmount,
+      items
+    }));
+    showDraftIndicator("✓ Draft Saved");
+  }
+
+  function restoreCommercialDraft() {
+    const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+    if (!raw) {
+      addProductRow();
+      return;
+    }
+
+    try {
+      const draft = JSON.parse(raw);
+      isRestoringDraft = true;
+      document.getElementById("customerName").value = draft.customerName || "";
+      document.getElementById("advanceAmount").value = draft.advanceAmount || "";
+      document.getElementById("productList").innerHTML = "";
+      rowCounter = 0;
+
+      if (Array.isArray(draft.items) && draft.items.length > 0) {
+        draft.items.forEach(it => {
+          addProductRow(it.name || "", it.qty || "1", it.price || "");
+        });
+      } else {
+        addProductRow();
+      }
+      isRestoringDraft = false;
+      calculateGrandTotal(false);
+      showDraftIndicator("✓ Draft Restored");
+    } catch (e) {
+      isRestoringDraft = false;
+      addProductRow();
+    }
+  }
+
+  function clearCommercialDraft(skipConfirm = false) {
+    if (!skipConfirm) {
+      const hasAnyData = localStorage.getItem(DRAFT_STORAGE_KEY);
+      if (!hasAnyData && document.getElementById("customerName").value.trim() === "" && document.querySelectorAll(".product-row").length <= 1) {
+        return;
+      }
+      if (!confirm("Saved draft-a clear pannitu pudhu invoice start pannalama?")) {
+        return;
+      }
+    }
+
+    localStorage.removeItem(DRAFT_STORAGE_KEY);
+    isRestoringDraft = true;
+    document.getElementById("customerName").value = "";
+    document.getElementById("advanceAmount").value = "";
+    document.getElementById("status").innerText = "";
+    document.getElementById("productList").innerHTML = "";
+    rowCounter = 0;
+    addProductRow();
+    isRestoringDraft = false;
+    calculateGrandTotal(false);
+    document.getElementById("draftBadge").style.display = "none";
+  }
 
   async function syncInvoiceSeries() {
     try {
@@ -625,7 +783,7 @@
     return "RRS-" + String(nextNum).padStart(3, "0");
   }
 
-  function addProductRow() {
+  function addProductRow(nameVal = "", qtyVal = "1", priceVal = "") {
     rowCounter++;
     const list = document.getElementById("productList");
     const row = document.createElement("div");
@@ -635,15 +793,15 @@
     row.innerHTML = `
       <div>
         <label>Name of the Product</label>
-        <input type="text" class="prod-name" placeholder="Enter Product Name" />
+        <input type="text" class="prod-name" placeholder="Enter Product Name" value="${escapeAttr(nameVal)}" oninput="saveCommercialDraft()" />
       </div>
       <div>
         <label>Product Quantity</label>
-        <input type="number" class="prod-qty" min="1" value="1" oninput="calculateGrandTotal()" />
+        <input type="number" class="prod-qty" min="1" value="${escapeAttr(qtyVal)}" oninput="calculateGrandTotal()" />
       </div>
       <div>
         <label>Product Price (₹)</label>
-        <input type="number" class="prod-price" min="0" step="0.01" placeholder="0" oninput="calculateGrandTotal()" />
+        <input type="number" class="prod-price" min="0" step="0.01" placeholder="0" value="${escapeAttr(priceVal)}" oninput="calculateGrandTotal()" />
       </div>
       <div>
         <label>Total Value</label>
@@ -656,7 +814,7 @@
     `;
 
     list.appendChild(row);
-    calculateGrandTotal();
+    calculateGrandTotal(!isRestoringDraft);
   }
 
   function removeProductRow(rowId) {
@@ -667,10 +825,10 @@
     }
     const row = document.getElementById(rowId);
     if (row) row.remove();
-    calculateGrandTotal();
+    calculateGrandTotal(true);
   }
 
-  function calculateGrandTotal() {
+  function calculateGrandTotal(shouldSaveDraft = true) {
     const rows = document.querySelectorAll(".product-row");
     let grandTotal = 0;
 
@@ -684,6 +842,7 @@
 
     document.getElementById("dispItemCount").innerText = rows.length;
     document.getElementById("dispGrandTotal").innerText = "₹" + grandTotal;
+    if (shouldSaveDraft) saveCommercialDraft();
     return grandTotal;
   }
 
@@ -820,7 +979,6 @@
     window.scrollTo(0, 0);
     document.body.classList.add("is-generating-pdf");
 
-    // 8mm Top & 8mm Bottom margin + 281mm (1024px) content = exact 297mm A4 sheet!
     const opt = {
       margin:       [8, 14, 8, 14],
       filename:     currentPdfFilename,
@@ -898,6 +1056,9 @@
         })
       });
 
+      // Clear draft automatically once invoice is saved
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+
       const now = new Date();
       const dateStr = now.toLocaleDateString("en-GB", {
         weekday: "short", day: "2-digit", month: "short", year: "numeric"
@@ -934,18 +1095,14 @@
   }
 
   function newEntry() {
-    document.getElementById("customerName").value = "";
-    document.getElementById("advanceAmount").value = "";
-    document.getElementById("productList").innerHTML = "";
-    rowCounter = 0;
-    addProductRow();
+    clearCommercialDraft(true);
     document.getElementById("invoiceSection").style.display = "none";
     document.getElementById("invActions").style.display = "none";
     document.getElementById("formSection").style.display = "flex";
     syncInvoiceSeries();
   }
 
-  addProductRow();
+  restoreCommercialDraft();
   syncInvoiceSeries();
 </script>
 
