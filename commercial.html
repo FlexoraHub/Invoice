@@ -765,13 +765,10 @@
 
   async function syncInvoiceSeries() {
     try {
-      const res = await fetch(WEBAPP_URL);
+      const res = await fetch(WEBAPP_URL + "?mode=invoices");
       const data = await res.json();
-      if (data.status === "success" && data.latestInvoiceNum) {
-        const localNum = parseInt(localStorage.getItem("rrs_custom_series") || "174", 10);
-        if (data.latestInvoiceNum > localNum) {
-          localStorage.setItem("rrs_custom_series", data.latestInvoiceNum);
-        }
+      if (data.status === "success" && data.latestInvoiceNum !== undefined) {
+        localStorage.setItem("rrs_custom_series", data.latestInvoiceNum);
       }
     } catch (e) {}
   }
@@ -1056,7 +1053,6 @@
         })
       });
 
-      // Clear draft automatically once invoice is saved
       localStorage.removeItem(DRAFT_STORAGE_KEY);
 
       const now = new Date();
