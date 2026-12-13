@@ -819,8 +819,18 @@
     }
   }
 
+  async function syncLatestSeries() {
+    try {
+      const res = await fetch(NEW_STOCK_BILLING_URL + "?mode=invoices");
+      const data = await res.json();
+      if (data.status === "success" && data.latestInvoiceNum !== undefined) {
+        localStorage.setItem("rrs_custom_series", data.latestInvoiceNum);
+      }
+    } catch (e) {}
+  }
+
   function getNextInvoiceNumber() {
-    let lastNum = parseInt(localStorage.getItem("rrs_custom_series") || "153", 10);
+    let lastNum = parseInt(localStorage.getItem("rrs_custom_series") || "174", 10);
     let nextNum = lastNum + 1;
     localStorage.setItem("rrs_custom_series", nextNum);
     return "RRS-" + String(nextNum).padStart(3, "0");
@@ -972,13 +982,15 @@
 
     const colorText = printColor === "bw" ? "Black & White" : "Color";
     const sideText = printSide === "single" ? "Single Side" : "Front & Back";
-    const invCode = getNextInvoiceNumber();
 
     btn.disabled = true;
     btn.innerText = "Updating Sheets & Downloading PDF...";
     statusEl.innerText = "";
 
     try {
+      await syncLatestSeries();
+      const invCode = getNextInvoiceNumber();
+
       await fetch(NEW_STOCK_BILLING_URL, {
         method: "POST",
         mode: "no-cors",
@@ -1068,6 +1080,7 @@
     document.getElementById("invoiceSection").style.display = "none";
     document.getElementById("invActions").style.display = "none";
     document.getElementById("formSection").style.display = "flex";
+    syncLatestSeries();
   }
 
   async function loadStock() {
@@ -1081,11 +1094,8 @@
       const data = await res.json();
 
       if (data.status === "success" && Array.isArray(data.stock)) {
-        if (data.latestInvoiceNum) {
-          const localNum = parseInt(localStorage.getItem("rrs_custom_series") || "153", 10);
-          if (data.latestInvoiceNum > localNum) {
-            localStorage.setItem("rrs_custom_series", data.latestInvoiceNum);
-          }
+        if (data.latestInvoiceNum !== undefined) {
+          localStorage.setItem("rrs_custom_series", data.latestInvoiceNum);
         }
 
         grid.innerHTML = "";
