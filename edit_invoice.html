@@ -113,7 +113,7 @@
     .filter-bar {
       display: flex;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -182,6 +182,55 @@
     .btn-refresh:hover {
       background: rgb(3, 64, 171);
       color: #ffffff;
+    }
+
+    /* Summary KPI Bar below Search */
+    .summary-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-card.primary {
+      background: #eef4ff;
+      border-color: #bfdbfe;
+    }
+    .kpi-card.paid {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    .kpi-card.unpaid {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .kpi-card.primary .kpi-value { color: rgb(3, 64, 171); }
+    .kpi-card.paid .kpi-value { color: #166534; }
+    .kpi-card.unpaid .kpi-value { color: #b45309; }
+    .kpi-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
     }
 
     /* All Invoices Table */
@@ -988,7 +1037,7 @@
     }
 
     @media (max-width: 760px) {
-      .edit-stats-grid, .form-grid-2, .form-grid-3, .edit-btn-row-4 { grid-template-columns: 1fr; }
+      .summary-kpi-bar, .edit-stats-grid, .form-grid-2, .form-grid-3, .edit-btn-row-4 { grid-template-columns: 1fr; }
       .mini-prod-row { grid-template-columns: 1fr 1fr; }
       .billbook-meta-box { grid-template-columns: 1fr; }
       .bb-to-cell { border-right: none; border-bottom: 1.5px solid #1e293b; }
@@ -1025,6 +1074,25 @@
         </div>
 
         <button type="button" class="btn-refresh" id="refreshBtn" onclick="loadAllInvoices(true)">↻ Refresh</button>
+      </div>
+
+      <!-- Summary KPI Cards (Updates dynamically by All / Printer / Commercial filter) -->
+      <div class="summary-kpi-bar" id="summaryKpiBar">
+        <div class="kpi-card primary" id="kpiCard1">
+          <span class="kpi-label" id="kpiLabel1">Total Jobs</span>
+          <strong class="kpi-value" id="kpiValue1">0</strong>
+          <span class="kpi-sub" id="kpiSub1">Printer: 0 • Commercial: 0</span>
+        </div>
+        <div class="kpi-card paid" id="kpiCard2">
+          <span class="kpi-label" id="kpiLabel2">Total Printer Jobs</span>
+          <strong class="kpi-value" id="kpiValue2">0</strong>
+          <span class="kpi-sub" id="kpiSub2">Paid: 0 • Not Paid: 0</span>
+        </div>
+        <div class="kpi-card unpaid" id="kpiCard3">
+          <span class="kpi-label" id="kpiLabel3">Total Commercial Jobs</span>
+          <strong class="kpi-value" id="kpiValue3">0</strong>
+          <span class="kpi-sub" id="kpiSub3">Paid: 0 • Not Paid: 0</span>
+        </div>
       </div>
 
       <div class="table-wrap">
@@ -1396,6 +1464,62 @@
     renderTable();
   }
 
+  function updateSummaryKpis(filteredList) {
+    const printerAll = allInvoices.filter(inv => inv.type === "printer");
+    const commercialAll = allInvoices.filter(inv => inv.type === "commercial");
+
+    const label1 = document.getElementById("kpiLabel1");
+    const val1 = document.getElementById("kpiValue1");
+    const sub1 = document.getElementById("kpiSub1");
+
+    const label2 = document.getElementById("kpiLabel2");
+    const val2 = document.getElementById("kpiValue2");
+    const sub2 = document.getElementById("kpiSub2");
+
+    const label3 = document.getElementById("kpiLabel3");
+    const val3 = document.getElementById("kpiValue3");
+    const sub3 = document.getElementById("kpiSub3");
+
+    if (currentTypeFilter === "all") {
+      const allPaid = filteredList.filter(inv => (Number(inv.balanceAmount) || 0) <= 0).length;
+      const allNotPaid = filteredList.length - allPaid;
+
+      const prtPaid = printerAll.filter(inv => (Number(inv.balanceAmount) || 0) <= 0).length;
+      const prtNotPaid = printerAll.length - prtPaid;
+
+      const commPaid = commercialAll.filter(inv => (Number(inv.balanceAmount) || 0) <= 0).length;
+      const commNotPaid = commercialAll.length - commPaid;
+
+      label1.innerText = "Total Jobs";
+      val1.innerText = filteredList.length;
+      sub1.innerText = `Fully Paid: ${allPaid} • Not Paid: ${allNotPaid}`;
+
+      label2.innerText = "Total Printer Jobs";
+      val2.innerText = printerAll.length;
+      sub2.innerText = `Paid: ${prtPaid} • Not Paid: ${prtNotPaid}`;
+
+      label3.innerText = "Total Commercial Jobs";
+      val3.innerText = commercialAll.length;
+      sub3.innerText = `Paid: ${commPaid} • Not Paid: ${commNotPaid}`;
+    } else {
+      const typeName = currentTypeFilter === "printer" ? "Printer" : "Commercial";
+      const paidCount = filteredList.filter(inv => (Number(inv.balanceAmount) || 0) <= 0).length;
+      const notPaidCount = filteredList.length - paidCount;
+
+      label1.innerText = `Total ${typeName} Jobs`;
+      val1.innerText = filteredList.length;
+      sub1.innerText = `Showing ${typeName} Invoices`;
+
+      label2.innerText = "Fully Paid";
+      val2.innerText = paidCount;
+      sub2.innerText = "Balance = ₹0";
+
+      label3.innerText = "Not Paid";
+      val3.innerText = notPaidCount;
+      sub3.innerText = "Non-Zero Balance";
+    }
+  }
+
   function syncStampToggle(isChecked) {
     printWithStamp = isChecked;
     document.getElementById("stampToggleCheck").checked = isChecked;
@@ -1435,7 +1559,7 @@
     if (refreshBtn) refreshBtn.innerText = "↻ Syncing...";
 
     try {
-      const res = await fetch(WEBAPP_URL);
+      const res = await fetch(WEBAPP_URL + "?mode=invoices");
       const data = await res.json();
       if (data.status === "success") {
         const prt = data.printerInvoices || [];
@@ -1462,6 +1586,8 @@
       const matchSearch = inv.invoiceNo.toLowerCase().includes(q) || inv.customerName.toLowerCase().includes(q);
       return matchType && matchSearch;
     });
+
+    updateSummaryKpis(filtered);
 
     if (filtered.length === 0) {
       tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#64748b; padding:24px;">No invoices found.</td></tr>`;
@@ -1868,7 +1994,7 @@
       localStorage.setItem(CACHE_KEY, JSON.stringify(allInvoices));
 
       statusEl.style.color = "#059669";
-      statusEl.innerText = "✓ Invoice Saved & Updated in Both Sheets!";
+      statusEl.innerText = "✓ Invoice Saved & Updated in Sheet!";
     } catch (err) {
       statusEl.style.color = "red";
       statusEl.innerText = "Error: " + err.message;
@@ -2147,7 +2273,7 @@
 
   async function deleteSelectedInvoice() {
     if (!selectedInv) return;
-    const confirmMsg = `Invoice ${selectedInv.invoiceNo} (${selectedInv.customerName})-ai permanently delete pannalama?\n\nIdhu RRS Stock & Billing sheet-layum, Cash Report sheet-layum irundhu erase aagidum!`;
+    const confirmMsg = `Invoice ${selectedInv.invoiceNo} (${selectedInv.customerName})-ai permanently delete pannalama?\n\nIdhu RRS Stock & Billing sheet-layum, Printer Job Works sheet-layum irundhu erase aagidum!`;
     if (!confirm(confirmMsg)) return;
 
     const delBtn = selectedInv.type === "printer"
